@@ -1,7 +1,7 @@
 ---
 title: "Ampliando la participación, creando comunidad y aprendiendo que nunca sale según lo planeado" 
 date: 2021-05-14
-url: /paper2/
+url: /es/paper2/
 aliases: 
     - /old_url.html
 tags: ["community geographys","Town-gown", "teaching"]

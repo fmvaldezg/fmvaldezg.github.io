@@ -1,7 +1,7 @@
 ---
 title: "Determinantes de Precios de Vivienda en Ecuador: Un Análisis Hedónico Espacial" 
 date: 2024-06-01
-url: /paper1/
+url: /es/paper1/
 aliases: 
     - /old_url.html
 tags: ["housing prices","GWR", "spatial effects", "GIS"]
