@@ -10,7 +10,7 @@ cover:
 ---
 
 ![National overview: 34 candidate parroquias colored by list, with totals for the 14 December 2026 cut](/projects/elninomap/el-nino-mapa-nacional.png)
-*The public map: 34 candidate parroquias and 133,710 buildings left to map, updated every Monday.* <!-- Add the public map link here. -->
+*The [public map](https://felipevaldez.com/mapeo-el-nino-ec/): 34 candidate parroquias and 133,710 buildings left to map, updated every Monday.*
 
 I built a weekly pipeline on open data that tells Ecuador's OpenStreetMap community where to map next during the 2026 El Niño season: it ranks parroquias by recent disaster impact and by how much is still missing from OSM, then produces ready-to-use mapping areas and briefs in Spanish. The 14 December 2026 run flagged 34 candidate parroquias, 14 of them high priority.
 
@@ -76,7 +76,6 @@ Status: conversations with OSM Ecuador began in December 2026, and the first bri
 Next steps:
 
 - Share the weekly list with OSM Ecuador and HOT's Latin America and Caribbean hub during the El Niño season.
-- Add a public map of the candidate areas.
 - Measure the effect: buildings added in each area after a brief was shared.
 - Adapt the method to other hazards and countries; the only Ecuador-specific inputs are SNGR reports and IGM imagery.
 

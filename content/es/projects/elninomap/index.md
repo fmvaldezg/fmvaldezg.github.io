@@ -10,7 +10,7 @@ cover:
 ---
 
 ![Vista nacional: 34 parroquias candidatas por lista, con los totales del corte del 14 de diciembre de 2026](/projects/elninomap/el-nino-mapa-nacional.png)
-*El mapa público: 34 parroquias candidatas y 133 710 edificaciones por mapear, actualizado cada lunes.* <!-- Agregar aquí el enlace al mapa público. -->
+*El [mapa público](https://felipevaldez.com/mapeo-el-nino-ec/): 34 parroquias candidatas y 133 710 edificaciones por mapear, actualizado cada lunes.*
 
 Construí un proceso semanal, basado en datos abiertos, que indica a la comunidad de OpenStreetMap del Ecuador dónde mapear durante la temporada de El Niño 2026: ordena las parroquias según el impacto reciente de desastres y según cuánto falta por mapear en OSM, y genera áreas de mapeo y fichas listas para usar, en español. El corte del 14 de diciembre de 2026 identificó 34 parroquias candidatas, 14 de ellas prioritarias.
 
