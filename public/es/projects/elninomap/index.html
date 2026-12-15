@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>El Niño 2026: prioridades de mapeo para OSM Ecuador | Felipe Valdez Gómez de la Torre</title>
+<meta name="keywords" content="OpenStreetMap, Gestión de riesgos, Datos abiertos, Ecuador, El Niño, Python">
+<meta name="description" content="Un proceso semanal que ordena las parroquias del Ecuador según el impacto de El Niño y los vacíos de datos en OpenStreetMap, y produce áreas de mapeo y fichas en español para la comunidad de OSM Ecuador.">
+<meta name="author" content="Felipe Valdez Gómez de la Torre">
+<link rel="canonical" href="https://felipevaldez.com/es/projects/elninomap/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.495f88b0bf3b9d51f83a9060bae0293f087dc98bdba20c5c3f0c1a646c3cad9e.css" integrity="sha256-SV&#43;IsL87nVH4OpBguuApPwh9yYvbogxcPwwaZGw8rZ4=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://felipevaldez.com/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://felipevaldez.com/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://felipevaldez.com/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://felipevaldez.com/apple-touch-icon.png">
+
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://felipevaldez.com/projects/elninomap/">
+<link rel="alternate" hreflang="es" href="https://felipevaldez.com/es/projects/elninomap/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript><meta property="og:title" content="El Niño 2026: prioridades de mapeo para OSM Ecuador" />
+<meta property="og:description" content="Un proceso semanal que ordena las parroquias del Ecuador según el impacto de El Niño y los vacíos de datos en OpenStreetMap, y produce áreas de mapeo y fichas en español para la comunidad de OSM Ecuador." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://felipevaldez.com/es/projects/elninomap/" />
+<meta property="og:image" content="https://felipevaldez.com/projects/elninomap/el-nino-mapa-nacional.png" /><meta property="article:section" content="projects" />
+<meta property="article:published_time" content="2026-12-15T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-15T00:00:00+00:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://felipevaldez.com/projects/elninomap/el-nino-mapa-nacional.png" />
+<meta name="twitter:title" content="El Niño 2026: prioridades de mapeo para OSM Ecuador"/>
+<meta name="twitter:description" content="Un proceso semanal que ordena las parroquias del Ecuador según el impacto de El Niño y los vacíos de datos en OpenStreetMap, y produce áreas de mapeo y fichas en español para la comunidad de OSM Ecuador."/>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Mapping Projects",
+      "item": "https://felipevaldez.com/es/projects/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "El Niño 2026: prioridades de mapeo para OSM Ecuador",
+      "item": "https://felipevaldez.com/es/projects/elninomap/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "El Niño 2026: prioridades de mapeo para OSM Ecuador",
+  "name": "El Niño 2026: prioridades de mapeo para OSM Ecuador",
+  "description": "Un proceso semanal que ordena las parroquias del Ecuador según el impacto de El Niño y los vacíos de datos en OpenStreetMap, y produce áreas de mapeo y fichas en español para la comunidad de OSM Ecuador.",
+  "keywords": [
+    "OpenStreetMap", "Gestión de riesgos", "Datos abiertos", "Ecuador", "El Niño", "Python"
+  ],
+  "articleBody": " El mapa público: 34 parroquias candidatas y 133 710 edificaciones por mapear, actualizado cada lunes. Construí un proceso semanal, basado en datos abiertos, que indica a la comunidad de OpenStreetMap del Ecuador dónde mapear durante la temporada de El Niño 2026: ordena las parroquias según el impacto reciente de desastres y según cuánto falta por mapear en OSM, y genera áreas de mapeo y fichas listas para usar, en español. El corte del 14 de diciembre de 2026 identificó 34 parroquias candidatas, 14 de ellas prioritarias.\nEl problema Cuando ocurren inundaciones y deslizamientos, quienes responden necesitan datos de edificaciones y vías, y en buena parte del litoral rural del Ecuador esos datos están incompletos en OpenStreetMap. Las campañas de mapeo humanitario, como las que realiza HOT después de una inundación, pueden cerrar esa brecha en pocos días, pero solo si las personas voluntarias mapean los lugares correctos.\nElegir esos lugares suele hacerse de forma improvisada. Los reportes oficiales de eventos del Servicio Nacional de Gestión de Riesgos y Emergencias (SNGR), la cobertura de prensa y los proyectos de mapeo existentes están en sistemas separados, y nadie los revisa en conjunto cada semana. La pregunta que me propuse responder: ¿qué parroquias tienen a la vez un impacto reciente de El Niño y una brecha grande de datos en OSM, y no están cubiertas ya por un proyecto de mapeo?\nDatos Todas las fuentes son abiertas o públicas, y el texto completo de las noticias nunca se almacena ni se publica.\nFuente Qué aporta Reportes de eventos del SNGR Eventos georreferenciados con afectación a personas, viviendas, infraestructura y vías Cobertura de prensa Eventos locales que no aparecen en los reportes oficiales (2 201 eventos locales; 255 mencionan una parroquia) Límites administrativos de HDX Polígonos de parroquias, emparejados con los códigos oficiales de la DPA Edificaciones de Overture Maps 8,6 millones de edificaciones en todo el país, cerca del 20 % provenientes de OSM, como línea base de lo que existe OpenStreetMap (extracto de Geofabrik) Edificaciones, vías, cauces, escuelas y establecimientos de salud actuales API del Tasking Manager de HOT 152 proyectos en Ecuador, para no duplicar campañas recientes Servicios de ortofotos del IGM Qué zonas tienen imágenes oficiales recientes para mapear Método La unidad de análisis es la parroquia, y el proceso corre en cuatro etapas cada semana.\nImpacto. Los eventos se ubican en parroquias por sus coordenadas, o por nombre cuando el punto está a más de 20 km del cantón declarado. Las cifras del SNGR y de prensa se combinan tomando el máximo, nunca la suma, y un valor faltante no se trata como cero. Cada componente del impacto (eventos, semanas con afectación, personas, viviendas, infraestructura, km de vías) se convierte en un rango percentil y se combina en un índice de 0 a 100. Se calculan dos ventanas de tiempo: una reactiva (últimos 21 días) y la temporada completa desde el 1 de septiembre de 2026. Brecha de OSM. En un radio de 1 km alrededor de los eventos reportados, el proceso compara las edificaciones de Overture con las de OSM y revisa la cobertura de vías, lo que da un puntaje de brecha de 0 a 100 (edificaciones con peso 0,7 y vías con 0,3). Priorización. Prioridad = impacto × brecha / 100. Salen dos listas: una lista reactiva (impacto ≥ 60, brecha ≥ 50) para zonas afectadas ahora, y una lista de preparación (impacto de temporada ≥ 75, brecha ≥ 50, al menos 4 semanas con afectación). Se descartan las zonas que ya tienen al menos un 50 % mapeado en un proyecto reciente del Tasking Manager, y las zonas con más de 15 000 edificaciones por mapear se marcan como demasiado grandes para una campaña comunitaria. Áreas de mapeo y fichas. Para cada candidata, el proceso dibuja un área de mapeo y redacta una ficha de una página en español: resumen del impacto, edificaciones por mapear, proyectos existentes y qué ortofotos del IGM cubren la zona. Ficha de Pedro Carbo, Guayas: edificaciones por mapear por celda de 1 km dentro del área propuesta y del área prioritaria, con eventos del SNGR de los últimos 21 días y anteriores.\nUn flujo de GitHub Actions ejecuta toda la cadena cada semana, guarda los resultados y abre un aviso (issue) con las candidatas nuevas y las que salieron de la lista. La decisión de activar una campaña la toma una persona; el proceso nunca crea proyectos en el Tasking Manager por su cuenta. Los umbrales se calibraron revisando los resultados, y el código tiene pruebas automatizadas.\nResultados: corte del 14 de diciembre de 2026 La corrida tomó 25 minutos y produjo 34 parroquias candidatas (20 en la lista reactiva y 28 en la de preparación, con superposición), de las cuales 14 son áreas de mapeo prioritarias, cada una con su ficha. Hay imágenes oficiales recientes para 30 de las 34 áreas.\nFrente al corte del 12 de diciembre, cinco parroquias entraron a la lista y seis salieron:\nParroquia (cantón, provincia) Lista Edificaciones por mapear Ortofoto del IGM El Salitre (Salitre, Guayas) Preparación 5 889 2026, cobertura 100 % Atuntaqui (Antonio Ante, Imbabura) Reactiva 5 594 2020, 95 % Colimes (Colimes, Guayas) Reactiva y preparación 3 441 2025, 100 % Puerto López (Puerto López, Manabí) Reactiva 3 323 No hay Chanduy (Santa Elena, Santa Elena) Preparación 3 032 2019, 100 % La corrida también revisó 731 capas en 27 servicios de imágenes del IGM y encontró 8 que tocan áreas candidatas pero no cargan en el geoportal del IGM. Esas capas se reportan por separado, lo que sirve como retroalimentación para el proveedor de los datos.\nEl panel de cada área reúne para quien organiza los datos clave, los proyectos cercanos del Tasking Manager, las áreas en GeoJSON para descargar y una ortofoto del IGM superpuesta.\nUso y próximos pasos Las fichas están pensadas para la comunidad de OpenStreetMap Ecuador, que decide si abre una campaña y cuándo. Cada ficha reúne en una página lo que necesita quien organiza una campaña: dónde, por qué ahora, cuánto trabajo implica y qué imágenes usar.\nEstado: las conversaciones con OSM Ecuador comenzaron en diciembre de 2026 y todavía no se han compartido las primeras fichas.\nPróximos pasos:\nCompartir la lista semanal con OSM Ecuador y con el hub de América Latina y el Caribe de HOT durante la temporada de El Niño. Medir el efecto: edificaciones agregadas en cada área después de compartir su ficha. Adaptar el método a otras amenazas y otros países; los únicos insumos propios del Ecuador son los reportes del SNGR y las imágenes del IGM. Habilidades y herramientas Criterio en gestión de riesgos: definir qué cuenta como impacto, cómo combinar datos oficiales y de prensa, y cuándo una zona es demasiado grande para el voluntariado. Ingeniería de datos geoespaciales: Python, GeoPandas, DuckDB y osmium sobre datos abiertos a escala nacional (Overture, OSM, HDX), además de la API del Tasking Manager de HOT y servicios de imágenes OGC. Trabajo reproducible y automatizado: un proceso con pruebas y configuración versionada, que corre cada semana con GitHub Actions. Orientación comunitaria: resultados en español, diseñados para quienes organizan el voluntariado, con una persona que decide cada campaña. ",
+  "wordCount" : "1195",
+  "inLanguage": "es",
+  "image":"https://felipevaldez.com/projects/elninomap/el-nino-mapa-nacional.png","datePublished": "2026-12-15T00:00:00Z",
+  "dateModified": "2026-12-15T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Felipe Valdez Gómez de la Torre"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://felipevaldez.com/es/projects/elninomap/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Felipe Valdez Gómez de la Torre",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://felipevaldez.com/favicon.ico"
+    }
+  }
+}
+</script>
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RC52W8J799"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RC52W8J799');
+</script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.css" integrity="sha384-RZU/ijkSsFbcmivfdRBQDtwuwVqK7GMOw6IMvKyeWL2K5UAlyp6WonmB8m7Jd0Hn" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.js" integrity="sha384-pK1WpvzWVBQiP0/GjnvRxV4mOb0oxFuyRxJlk6vVw146n3egcN5C925NCP7a7BY8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/auto-render.min.js" integrity="sha384-vZTG03m+2yp6N6BNi5iM4rW4oIwk5DfcNdFfxkk9ZWpDriOkXX8voJBFrAO7MpVl" crossorigin="anonymous"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+          
+          
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: "\\begin{equation}", right: "\\end{equation}", display: true},
+            {left: "\\begin{equation*}", right: "\\end{equation*}", display: true},
+            {left: "\\begin{align}", right: "\\end{align}", display: true},
+            {left: "\\begin{align*}", right: "\\end{align*}", display: true},
+            {left: "\\begin{alignat}", right: "\\end{alignat}", display: true},
+            {left: "\\begin{gather}", right: "\\end{gather}", display: true},
+            {left: "\\begin{CD}", right: "\\end{CD}", display: true},
+          ],
+          
+          throwOnError : false
+        });
+    });
+</script>
+ 
+
+
+</head>
+
+<body class="" id="top"><header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://felipevaldez.com/es/" accesskey="h" title="Felipe Valdez Gómez de la Torre">
+                <img src="https://felipevaldez.com/favicon.ico" alt="" aria-label="logo" height="18" width="18">Felipe Valdez Gómez de la Torre</a>
+        </div>
+        <ul id="menu">
+            
+            <li>
+                <a href="https://felipevaldez.com/es/publications/">
+                    <span>Publicaciones</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://felipevaldez.com/es/projects/">
+                    <span>Proyectos de Mapeo y SIG</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://felipevaldez.com/es/tutorials/">
+                    <span>Tutoriales</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.felipevaldez.com/es/">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://felipevaldez.com/es/tags/">
+                    <span>Tags</span>
+                </a>
+            </li>
+            
+            
+            <li>
+                
+                
+                    <a href="/" style="font-size: 0.9rem;">
+                        View in English
+                    </a>
+                
+            </li>
+        </ul>
+    </nav>
+</header>
+    <main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title">
+      El Niño 2026: prioridades de mapeo para OSM Ecuador
+    </h1>
+    <footer class="post-footer">
+      <ul class="post-tags">
+        <li><a href="https://felipevaldez.com/es/tags/openstreetmap/">OpenStreetMap</a></li>
+        <li><a href="https://felipevaldez.com/es/tags/gesti%C3%B3n-de-riesgos/">Gestión De Riesgos</a></li>
+        <li><a href="https://felipevaldez.com/es/tags/datos-abiertos/">Datos Abiertos</a></li>
+        <li><a href="https://felipevaldez.com/es/tags/ecuador/">Ecuador</a></li>
+        <li><a href="https://felipevaldez.com/es/tags/el-ni%C3%B1o/">El Niño</a></li>
+        <li><a href="https://felipevaldez.com/es/tags/python/">Python</a></li>
+      </ul>
+    </footer>
+    <div class="post-meta"><span title='2026-12-15 00:00:00 +0000 UTC'>diciembre 2026</span>&nbsp;&middot;&nbsp;Felipe Valdez Gómez de la Torre&nbsp;|&nbsp;Traducciones:
+<ul class="i18n_list">
+    <li>
+        <a href="https://felipevaldez.com/projects/elninomap/">English</a>
+    </li>
+</ul>
+
+</div>
+  </header> 
+  <div class="post-content"><p><img loading="lazy" src="/projects/elninomap/el-nino-mapa-nacional.png" alt="Vista nacional: 34 parroquias candidatas por lista, con los totales del corte del 14 de diciembre de 2026"  />
+
+<em>El mapa público: 34 parroquias candidatas y 133 710 edificaciones por mapear, actualizado cada lunes.</em> <!-- Agregar aquí el enlace al mapa público. --></p>
+<p>Construí un proceso semanal, basado en datos abiertos, que indica a la comunidad de OpenStreetMap del Ecuador dónde mapear durante la temporada de El Niño 2026: ordena las parroquias según el impacto reciente de desastres y según cuánto falta por mapear en OSM, y genera áreas de mapeo y fichas listas para usar, en español. El corte del 14 de diciembre de 2026 identificó 34 parroquias candidatas, 14 de ellas prioritarias.</p>
+<h2 id="el-problema">El problema</h2>
+<p>Cuando ocurren inundaciones y deslizamientos, quienes responden necesitan datos de edificaciones y vías, y en buena parte del litoral rural del Ecuador esos datos están incompletos en OpenStreetMap. Las campañas de mapeo humanitario, como las que realiza HOT después de una inundación, pueden cerrar esa brecha en pocos días, pero solo si las personas voluntarias mapean los lugares correctos.</p>
+<p>Elegir esos lugares suele hacerse de forma improvisada. Los reportes oficiales de eventos del Servicio Nacional de Gestión de Riesgos y Emergencias (SNGR), la cobertura de prensa y los proyectos de mapeo existentes están en sistemas separados, y nadie los revisa en conjunto cada semana. La pregunta que me propuse responder: <strong>¿qué parroquias tienen a la vez un impacto reciente de El Niño y una brecha grande de datos en OSM, y no están cubiertas ya por un proyecto de mapeo?</strong></p>
+<h2 id="datos">Datos</h2>
+<p>Todas las fuentes son abiertas o públicas, y el texto completo de las noticias nunca se almacena ni se publica.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Fuente</th>
+          <th>Qué aporta</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Reportes de eventos del SNGR</td>
+          <td>Eventos georreferenciados con afectación a personas, viviendas, infraestructura y vías</td>
+      </tr>
+      <tr>
+          <td>Cobertura de prensa</td>
+          <td>Eventos locales que no aparecen en los reportes oficiales (2 201 eventos locales; 255 mencionan una parroquia)</td>
+      </tr>
+      <tr>
+          <td>Límites administrativos de HDX</td>
+          <td>Polígonos de parroquias, emparejados con los códigos oficiales de la DPA</td>
+      </tr>
+      <tr>
+          <td>Edificaciones de Overture Maps</td>
+          <td>8,6 millones de edificaciones en todo el país, cerca del 20 % provenientes de OSM, como línea base de lo que existe</td>
+      </tr>
+      <tr>
+          <td>OpenStreetMap (extracto de Geofabrik)</td>
+          <td>Edificaciones, vías, cauces, escuelas y establecimientos de salud actuales</td>
+      </tr>
+      <tr>
+          <td>API del Tasking Manager de HOT</td>
+          <td>152 proyectos en Ecuador, para no duplicar campañas recientes</td>
+      </tr>
+      <tr>
+          <td>Servicios de ortofotos del IGM</td>
+          <td>Qué zonas tienen imágenes oficiales recientes para mapear</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="método">Método</h2>
+<p>La unidad de análisis es la parroquia, y el proceso corre en cuatro etapas cada semana.</p>
+<ol>
+<li><strong>Impacto.</strong> Los eventos se ubican en parroquias por sus coordenadas, o por nombre cuando el punto está a más de 20 km del cantón declarado. Las cifras del SNGR y de prensa se combinan tomando el máximo, nunca la suma, y un valor faltante no se trata como cero. Cada componente del impacto (eventos, semanas con afectación, personas, viviendas, infraestructura, km de vías) se convierte en un rango percentil y se combina en un índice de 0 a 100. Se calculan dos ventanas de tiempo: una reactiva (últimos 21 días) y la temporada completa desde el 1 de septiembre de 2026.</li>
+<li><strong>Brecha de OSM.</strong> En un radio de 1 km alrededor de los eventos reportados, el proceso compara las edificaciones de Overture con las de OSM y revisa la cobertura de vías, lo que da un puntaje de brecha de 0 a 100 (edificaciones con peso 0,7 y vías con 0,3).</li>
+<li><strong>Priorización.</strong> Prioridad = impacto × brecha / 100. Salen dos listas: una lista <strong>reactiva</strong> (impacto ≥ 60, brecha ≥ 50) para zonas afectadas ahora, y una lista de <strong>preparación</strong> (impacto de temporada ≥ 75, brecha ≥ 50, al menos 4 semanas con afectación). Se descartan las zonas que ya tienen al menos un 50 % mapeado en un proyecto reciente del Tasking Manager, y las zonas con más de 15 000 edificaciones por mapear se marcan como demasiado grandes para una campaña comunitaria.</li>
+<li><strong>Áreas de mapeo y fichas.</strong> Para cada candidata, el proceso dibuja un área de mapeo y redacta una ficha de una página en español: resumen del impacto, edificaciones por mapear, proyectos existentes y qué ortofotos del IGM cubren la zona.</li>
+</ol>
+<p><img loading="lazy" src="/projects/elninomap/el-nino-ficha-pedro-carbo.png" alt="Ficha de Pedro Carbo, Guayas: área de mapeo propuesta, edificaciones por mapear por celda de 1 km y eventos del SNGR"  />
+
+<em>Ficha de Pedro Carbo, Guayas: edificaciones por mapear por celda de 1 km dentro del área propuesta y del área prioritaria, con eventos del SNGR de los últimos 21 días y anteriores.</em></p>
+<p>Un flujo de GitHub Actions ejecuta toda la cadena cada semana, guarda los resultados y abre un aviso (issue) con las candidatas nuevas y las que salieron de la lista. <strong>La decisión de activar una campaña la toma una persona;</strong> el proceso nunca crea proyectos en el Tasking Manager por su cuenta. Los umbrales se calibraron revisando los resultados, y el código tiene pruebas automatizadas.</p>
+<h2 id="resultados-corte-del-14-de-diciembre-de-2026">Resultados: corte del 14 de diciembre de 2026</h2>
+<p>La corrida tomó 25 minutos y produjo 34 parroquias candidatas (20 en la lista reactiva y 28 en la de preparación, con superposición), de las cuales 14 son áreas de mapeo prioritarias, cada una con su ficha. Hay imágenes oficiales recientes para 30 de las 34 áreas.</p>
+<p>Frente al corte del 12 de diciembre, cinco parroquias entraron a la lista y seis salieron:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parroquia (cantón, provincia)</th>
+          <th>Lista</th>
+          <th>Edificaciones por mapear</th>
+          <th>Ortofoto del IGM</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>El Salitre (Salitre, Guayas)</td>
+          <td>Preparación</td>
+          <td>5 889</td>
+          <td>2026, cobertura 100 %</td>
+      </tr>
+      <tr>
+          <td>Atuntaqui (Antonio Ante, Imbabura)</td>
+          <td>Reactiva</td>
+          <td>5 594</td>
+          <td>2020, 95 %</td>
+      </tr>
+      <tr>
+          <td>Colimes (Colimes, Guayas)</td>
+          <td>Reactiva y preparación</td>
+          <td>3 441</td>
+          <td>2025, 100 %</td>
+      </tr>
+      <tr>
+          <td>Puerto López (Puerto López, Manabí)</td>
+          <td>Reactiva</td>
+          <td>3 323</td>
+          <td>No hay</td>
+      </tr>
+      <tr>
+          <td>Chanduy (Santa Elena, Santa Elena)</td>
+          <td>Preparación</td>
+          <td>3 032</td>
+          <td>2019, 100 %</td>
+      </tr>
+  </tbody>
+</table>
+<p>La corrida también revisó 731 capas en 27 servicios de imágenes del IGM y encontró 8 que tocan áreas candidatas pero no cargan en el geoportal del IGM. Esas capas se reportan por separado, lo que sirve como retroalimentación para el proveedor de los datos.</p>
+<p><img loading="lazy" src="/projects/elninomap/el-nino-panel-pedro-carbo.png" alt="Panel de detalle de Pedro Carbo con índices, edificaciones por mapear, proyectos cercanos del Tasking Manager y una ortofoto del IGM"  />
+
+<em>El panel de cada área reúne para quien organiza los datos clave, los proyectos cercanos del Tasking Manager, las áreas en GeoJSON para descargar y una ortofoto del IGM superpuesta.</em></p>
+<h2 id="uso-y-próximos-pasos">Uso y próximos pasos</h2>
+<p>Las fichas están pensadas para la comunidad de OpenStreetMap Ecuador, que decide si abre una campaña y cuándo. Cada ficha reúne en una página lo que necesita quien organiza una campaña: dónde, por qué ahora, cuánto trabajo implica y qué imágenes usar.</p>
+<p>Estado: las conversaciones con OSM Ecuador comenzaron en diciembre de 2026 y todavía no se han compartido las primeras fichas.</p>
+<p>Próximos pasos:</p>
+<ul>
+<li>Compartir la lista semanal con OSM Ecuador y con el hub de América Latina y el Caribe de HOT durante la temporada de El Niño.</li>
+<li>Medir el efecto: edificaciones agregadas en cada área después de compartir su ficha.</li>
+<li>Adaptar el método a otras amenazas y otros países; los únicos insumos propios del Ecuador son los reportes del SNGR y las imágenes del IGM.</li>
+</ul>
+<h2 id="habilidades-y-herramientas">Habilidades y herramientas</h2>
+<ul>
+<li><strong>Criterio en gestión de riesgos:</strong> definir qué cuenta como impacto, cómo combinar datos oficiales y de prensa, y cuándo una zona es demasiado grande para el voluntariado.</li>
+<li><strong>Ingeniería de datos geoespaciales:</strong> Python, GeoPandas, DuckDB y osmium sobre datos abiertos a escala nacional (Overture, OSM, HDX), además de la API del Tasking Manager de HOT y servicios de imágenes OGC.</li>
+<li><strong>Trabajo reproducible y automatizado:</strong> un proceso con pruebas y configuración versionada, que corre cada semana con GitHub Actions.</li>
+<li><strong>Orientación comunitaria:</strong> resultados en español, diseñados para quienes organizan el voluntariado, con una persona que decide cada campaña.</li>
+</ul>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://felipevaldez.com/es/tags/openstreetmap/">OpenStreetMap</a></li>
+      <li><a href="https://felipevaldez.com/es/tags/gesti%C3%B3n-de-riesgos/">Gestión De Riesgos</a></li>
+      <li><a href="https://felipevaldez.com/es/tags/datos-abiertos/">Datos Abiertos</a></li>
+      <li><a href="https://felipevaldez.com/es/tags/ecuador/">Ecuador</a></li>
+      <li><a href="https://felipevaldez.com/es/tags/el-ni%C3%B1o/">El Niño</a></li>
+      <li><a href="https://felipevaldez.com/es/tags/python/">Python</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copiar';
+
+        function copyingDone() {
+            copybutton.innerHTML = '¡copiado!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copiar';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+</html>

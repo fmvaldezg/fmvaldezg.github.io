@@ -6,7 +6,25 @@
     <description>Recent content in Ecuador on Felipe Valdez Gómez de la Torre</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 30 Apr 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://felipevaldez.com/tags/ecuador/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://felipevaldez.com/tags/ecuador/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>El Niño 2026: mapping priorities for OSM Ecuador</title>
+      <link>https://felipevaldez.com/projects/elninomap/</link>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <author>Felipe Valdez Gómez de la Torre</author>
+      <guid>https://felipevaldez.com/projects/elninomap/</guid>
+      <description>A weekly pipeline that ranks Ecuadorian parroquias by El Niño impact and OpenStreetMap data gaps, and produces mapping areas and briefs in Spanish for the OSM Ecuador community.</description>
+    </item>
+    
+    <item>
+      <title>El Niño 2026: prioridades de mapeo para OSM Ecuador</title>
+      <link>https://felipevaldez.com/es/projects/elninomap/</link>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <author>Felipe Valdez Gómez de la Torre</author>
+      <guid>https://felipevaldez.com/es/projects/elninomap/</guid>
+      <description>Un proceso semanal que ordena las parroquias del Ecuador según el impacto de El Niño y los vacíos de datos en OpenStreetMap, y produce áreas de mapeo y fichas en español para la comunidad de OSM Ecuador.</description>
+    </item>
+    
     <item>
       <title>Homicides in Ecuador - Year 2024</title>
       <link>https://felipevaldez.com/projects/homec24/</link>

@@ -2,11 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://felipevaldez.com/tags/census/</loc>
-    <lastmod>2025-03-26T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://felipevaldez.com/tags/datos-abiertos/</loc>
-    <lastmod>2025-03-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="es"
@@ -18,8 +15,53 @@
                 href="https://felipevaldez.com/tags/datos-abiertos/"
                 />
   </url><url>
+    <loc>https://felipevaldez.com/tags/disaster-risk/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://felipevaldez.com/tags/ecuador/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/tags/ecuador/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/tags/ecuador/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/tags/el-ni%C3%B1o/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/tags/el-ni%C3%B1o/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/tags/el-ni%C3%B1o/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/projects/elninomap/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/projects/elninomap/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/projects/elninomap/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/es/projects/elninomap/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://felipevaldez.com/</loc>
-    <lastmod>2025-03-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="es"
@@ -32,6 +74,90 @@
                 />
   </url><url>
     <loc>https://felipevaldez.com/es/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://felipevaldez.com/tags/gesti%C3%B3n-de-riesgos/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/tags/gesti%C3%B3n-de-riesgos/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/tags/gesti%C3%B3n-de-riesgos/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/es/projects/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://felipevaldez.com/projects/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/projects/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/projects/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/tags/open-data/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/tags/open-data/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/tags/open-data/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/tags/openstreetmap/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/tags/openstreetmap/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/tags/openstreetmap/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/tags/python/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/tags/python/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/tags/python/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/tags/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://felipevaldez.com/es/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://felipevaldez.com/tags/"
+                />
+  </url><url>
+    <loc>https://felipevaldez.com/tags/census/</loc>
     <lastmod>2025-03-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://felipevaldez.com/tags/gis/</loc>
@@ -92,19 +218,6 @@
     <loc>https://felipevaldez.com/es/tutorials/tutorial4/</loc>
     <lastmod>2025-03-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://felipevaldez.com/tags/open-data/</loc>
-    <lastmod>2025-03-26T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="es"
-                href="https://felipevaldez.com/es/tags/open-data/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://felipevaldez.com/tags/open-data/"
-                />
-  </url><url>
     <loc>https://felipevaldez.com/tags/sig/</loc>
     <lastmod>2025-03-26T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -132,19 +245,6 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://felipevaldez.com/tutorials/tutorial4/"
-                />
-  </url><url>
-    <loc>https://felipevaldez.com/tags/</loc>
-    <lastmod>2025-03-26T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="es"
-                href="https://felipevaldez.com/es/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://felipevaldez.com/tags/"
                 />
   </url><url>
     <loc>https://felipevaldez.com/es/tutorials/</loc>
@@ -279,19 +379,6 @@
                 href="https://felipevaldez.com/tags/mapping/"
                 />
   </url><url>
-    <loc>https://felipevaldez.com/projects/</loc>
-    <lastmod>2024-12-31T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="es"
-                href="https://felipevaldez.com/es/projects/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://felipevaldez.com/projects/"
-                />
-  </url><url>
     <loc>https://felipevaldez.com/projects/nycshelt/nycshelt/</loc>
     <lastmod>2024-12-31T00:00:00+00:00</lastmod>
   </url><url>
@@ -411,19 +498,6 @@
                 href="https://felipevaldez.com/officehours/"
                 />
   </url><url>
-    <loc>https://felipevaldez.com/tags/ecuador/</loc>
-    <lastmod>2024-05-08T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="es"
-                href="https://felipevaldez.com/es/tags/ecuador/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://felipevaldez.com/tags/ecuador/"
-                />
-  </url><url>
     <loc>https://felipevaldez.com/projects/homec24/</loc>
     <lastmod>2024-05-08T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -438,9 +512,6 @@
                 />
   </url><url>
     <loc>https://felipevaldez.com/es/projects/homec24/</loc>
-    <lastmod>2024-05-08T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://felipevaldez.com/es/projects/</loc>
     <lastmod>2024-05-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://felipevaldez.com/tags/animated/</loc>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>El Niño 2026: mapping priorities for OSM Ecuador | Felipe Valdez Gómez de la Torre</title>
+<meta name="keywords" content="OpenStreetMap, Disaster risk, Open data, Ecuador, El Niño, Python">
+<meta name="description" content="A weekly pipeline that ranks Ecuadorian parroquias by El Niño impact and OpenStreetMap data gaps, and produces mapping areas and briefs in Spanish for the OSM Ecuador community.">
+<meta name="author" content="Felipe Valdez Gómez de la Torre">
+<link rel="canonical" href="https://felipevaldez.com/projects/elninomap/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.495f88b0bf3b9d51f83a9060bae0293f087dc98bdba20c5c3f0c1a646c3cad9e.css" integrity="sha256-SV&#43;IsL87nVH4OpBguuApPwh9yYvbogxcPwwaZGw8rZ4=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://felipevaldez.com/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://felipevaldez.com/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://felipevaldez.com/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://felipevaldez.com/apple-touch-icon.png">
+
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://felipevaldez.com/projects/elninomap/">
+<link rel="alternate" hreflang="es" href="https://felipevaldez.com/es/projects/elninomap/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript><meta property="og:title" content="El Niño 2026: mapping priorities for OSM Ecuador" />
+<meta property="og:description" content="A weekly pipeline that ranks Ecuadorian parroquias by El Niño impact and OpenStreetMap data gaps, and produces mapping areas and briefs in Spanish for the OSM Ecuador community." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://felipevaldez.com/projects/elninomap/" />
+<meta property="og:image" content="https://felipevaldez.com/projects/elninomap/el-nino-mapa-nacional.png" /><meta property="article:section" content="projects" />
+<meta property="article:published_time" content="2026-12-15T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-15T00:00:00+00:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://felipevaldez.com/projects/elninomap/el-nino-mapa-nacional.png" />
+<meta name="twitter:title" content="El Niño 2026: mapping priorities for OSM Ecuador"/>
+<meta name="twitter:description" content="A weekly pipeline that ranks Ecuadorian parroquias by El Niño impact and OpenStreetMap data gaps, and produces mapping areas and briefs in Spanish for the OSM Ecuador community."/>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Mapping Projects",
+      "item": "https://felipevaldez.com/projects/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "El Niño 2026: mapping priorities for OSM Ecuador",
+      "item": "https://felipevaldez.com/projects/elninomap/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "El Niño 2026: mapping priorities for OSM Ecuador",
+  "name": "El Niño 2026: mapping priorities for OSM Ecuador",
+  "description": "A weekly pipeline that ranks Ecuadorian parroquias by El Niño impact and OpenStreetMap data gaps, and produces mapping areas and briefs in Spanish for the OSM Ecuador community.",
+  "keywords": [
+    "OpenStreetMap", "Disaster risk", "Open data", "Ecuador", "El Niño", "Python"
+  ],
+  "articleBody": " The public map: 34 candidate parroquias and 133,710 buildings left to map, updated every Monday. I built a weekly pipeline on open data that tells Ecuador’s OpenStreetMap community where to map next during the 2026 El Niño season: it ranks parroquias by recent disaster impact and by how much is still missing from OSM, then produces ready-to-use mapping areas and briefs in Spanish. The 14 December 2026 run flagged 34 candidate parroquias, 14 of them high priority.\nThe problem When floods and landslides hit, responders need building and road data, and in much of rural coastal Ecuador that data is incomplete in OpenStreetMap. Humanitarian mapping campaigns, like the ones HOT runs after floods, can close the gap in days, but only if volunteers map the right places.\nChoosing those places is usually ad hoc. Official event reports from Ecuador’s risk agency (SNGR), press coverage and existing mapping projects live in separate systems, and nobody checks them together every week. The question I set out to answer: which parroquias have both recent El Niño impact and a large OSM data gap, and are not already covered by a mapping project?\nData Everything is open or public, and the full text of news articles is never stored or published.\nSource What it contributes SNGR event reports Located events with people, housing, infrastructure and road impacts Press coverage Local events missed by official reports (2,201 local events; 255 name a parroquia) HDX administrative boundaries Parroquia polygons, matched to Ecuador’s official DPA codes Overture Maps buildings 8.6 million buildings nationwide, about 20% of them from OSM, as the baseline of what exists OpenStreetMap (Geofabrik extract) Current buildings, roads, waterways, schools and health facilities HOT Tasking Manager API 152 Ecuador projects, to avoid duplicating recent campaigns IGM orthophoto services Which areas have recent official imagery to map from Method The parroquia is the unit of analysis, and the pipeline runs in four steps every week.\nImpact. Events are placed in parroquias by coordinates, or by name when a point falls more than 20 km from its stated cantón. SNGR and press figures are combined by taking the maximum, never the sum, and a missing value is not treated as zero. Each impact component (events, weeks affected, people, housing, infrastructure, road km) is converted to a percentile rank and combined into a 0–100 index. Two time windows are computed: a reactive window (last 21 days) and the whole season since 1 September 2026. OSM gap. Within 1 km of reported events, the pipeline compares Overture buildings with OSM buildings and checks road coverage, giving a 0–100 gap score (buildings weighted 0.7, roads 0.3). Prioritization. Priority = impact × gap / 100. Two lists come out: a reactive list (impact ≥ 60, gap ≥ 50) for areas hit now, and a preparedness list (season impact ≥ 75, gap ≥ 50, at least 4 weeks affected). Areas already at least 50% mapped in a recent Tasking Manager project are dropped, and areas with more than 15,000 missing buildings are flagged as too large for a community campaign. Mapping areas and briefs. For each candidate, the pipeline draws a mapping area and writes a one-page brief in Spanish: impact summary, buildings left to map, existing projects, and which IGM orthophotos cover it. A brief (ficha) for Pedro Carbo, Guayas: buildings left to map per 1 km cell inside the proposed and priority areas, with SNGR events from the last 21 days and earlier.\nA GitHub Actions workflow runs the whole chain weekly, commits the results, and opens an issue listing new candidates and those that dropped off. A person decides whether to launch a campaign; the pipeline never creates Tasking Manager projects on its own. Thresholds were calibrated with the results in front of me, and the code has automated tests.\nResults: the 14 December 2026 run The run took 25 minutes and produced 34 candidate parroquias (20 on the reactive list and 28 on the preparedness list, with overlap), of which 14 are high-priority mapping areas, each with its own brief. Recent official imagery is available for 30 of the 34 areas.\nCompared with the 12 December run, five parroquias entered the list and six left it:\nParroquia (cantón, province) List Buildings left to map IGM orthophoto El Salitre (Salitre, Guayas) Preparedness 5,889 2026, 100% coverage Atuntaqui (Antonio Ante, Imbabura) Reactive 5,594 2020, 95% Colimes (Colimes, Guayas) Reactive and preparedness 3,441 2025, 100% Puerto López (Puerto López, Manabí) Reactive 3,323 None Chanduy (Santa Elena, Santa Elena) Preparedness 3,032 2019, 100% The run also checked 731 layers across 27 IGM imagery services and found 8 that touch candidate areas but fail to load on the IGM geoportal. Those are reported separately, which is useful feedback for the data provider.\nEach area’s panel gives organizers the numbers, nearby Tasking Manager projects, downloadable GeoJSON areas and an IGM orthophoto overlay.\nUse and next steps The briefs are written for the OpenStreetMap Ecuador community, which decides whether and when to open a campaign. Each brief gives what a campaign organizer needs in one page: where, why now, how much work, and what imagery to use.\nStatus: conversations with OSM Ecuador began in December 2026, and the first briefs have not yet been shared.\nNext steps:\nShare the weekly list with OSM Ecuador and HOT’s Latin America and Caribbean hub during the El Niño season. Add a public map of the candidate areas. Measure the effect: buildings added in each area after a brief was shared. Adapt the method to other hazards and countries; the only Ecuador-specific inputs are SNGR reports and IGM imagery. Skills and tools Disaster-risk judgment: choosing what counts as impact, how to combine official and press data, and when a place is too big for volunteers. Geospatial data engineering: Python, GeoPandas, DuckDB and osmium on national-scale open data (Overture, OSM, HDX), plus the HOT Tasking Manager API and OGC imagery services. Reproducible, automated work: a tested pipeline with versioned configuration, run weekly by GitHub Actions. Community orientation: outputs in Spanish, designed for volunteer organizers, with a person deciding every campaign. ",
+  "wordCount" : "1011",
+  "inLanguage": "en",
+  "image":"https://felipevaldez.com/projects/elninomap/el-nino-mapa-nacional.png","datePublished": "2026-12-15T00:00:00Z",
+  "dateModified": "2026-12-15T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Felipe Valdez Gómez de la Torre"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://felipevaldez.com/projects/elninomap/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Felipe Valdez Gómez de la Torre",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://felipevaldez.com/favicon.ico"
+    }
+  }
+}
+</script>
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RC52W8J799"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RC52W8J799');
+</script>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.css" integrity="sha384-RZU/ijkSsFbcmivfdRBQDtwuwVqK7GMOw6IMvKyeWL2K5UAlyp6WonmB8m7Jd0Hn" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/katex.min.js" integrity="sha384-pK1WpvzWVBQiP0/GjnvRxV4mOb0oxFuyRxJlk6vVw146n3egcN5C925NCP7a7BY8" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.13.13/dist/contrib/auto-render.min.js" integrity="sha384-vZTG03m+2yp6N6BNi5iM4rW4oIwk5DfcNdFfxkk9ZWpDriOkXX8voJBFrAO7MpVl" crossorigin="anonymous"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+          
+          
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: "\\begin{equation}", right: "\\end{equation}", display: true},
+            {left: "\\begin{equation*}", right: "\\end{equation*}", display: true},
+            {left: "\\begin{align}", right: "\\end{align}", display: true},
+            {left: "\\begin{align*}", right: "\\end{align*}", display: true},
+            {left: "\\begin{alignat}", right: "\\end{alignat}", display: true},
+            {left: "\\begin{gather}", right: "\\end{gather}", display: true},
+            {left: "\\begin{CD}", right: "\\end{CD}", display: true},
+          ],
+          
+          throwOnError : false
+        });
+    });
+</script>
+ 
+
+
+</head>
+
+<body class="" id="top"><header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://felipevaldez.com/" accesskey="h" title="Felipe Valdez Gómez de la Torre">
+                <img src="https://felipevaldez.com/favicon.ico" alt="" aria-label="logo" height="18" width="18">Felipe Valdez Gómez de la Torre</a>
+        </div>
+        <ul id="menu">
+            
+            <li>
+                <a href="https://felipevaldez.com/publications/">
+                    <span>Publications</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://felipevaldez.com/projects/">
+                    <span>Mapping Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://felipevaldez.com/tutorials/">
+                    <span>Tutorials</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.felipevaldez.com">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://felipevaldez.com/tags/">
+                    <span>Tags</span>
+                </a>
+            </li>
+            
+            
+            <li>
+                
+                
+                    <a href="/es/" style="font-size: 0.9rem;">
+                        Ver en Español
+                    </a>
+                
+            </li>
+        </ul>
+    </nav>
+</header>
+    <main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title">
+      El Niño 2026: mapping priorities for OSM Ecuador
+    </h1>
+    <footer class="post-footer">
+      <ul class="post-tags">
+        <li><a href="https://felipevaldez.com/tags/openstreetmap/">OpenStreetMap</a></li>
+        <li><a href="https://felipevaldez.com/tags/disaster-risk/">Disaster Risk</a></li>
+        <li><a href="https://felipevaldez.com/tags/open-data/">Open Data</a></li>
+        <li><a href="https://felipevaldez.com/tags/ecuador/">Ecuador</a></li>
+        <li><a href="https://felipevaldez.com/tags/el-ni%C3%B1o/">El Niño</a></li>
+        <li><a href="https://felipevaldez.com/tags/python/">Python</a></li>
+      </ul>
+    </footer>
+    <div class="post-meta"><span title='2026-12-15 00:00:00 +0000 UTC'>December 2026</span>&nbsp;&middot;&nbsp;Felipe Valdez Gómez de la Torre&nbsp;|&nbsp;Translations:
+<ul class="i18n_list">
+    <li>
+        <a href="https://felipevaldez.com/es/projects/elninomap/">Español</a>
+    </li>
+</ul>
+
+</div>
+  </header> 
+  <div class="post-content"><p><img loading="lazy" src="/projects/elninomap/el-nino-mapa-nacional.png" alt="National overview: 34 candidate parroquias colored by list, with totals for the 14 December 2026 cut"  />
+
+<em>The public map: 34 candidate parroquias and 133,710 buildings left to map, updated every Monday.</em> <!-- Add the public map link here. --></p>
+<p>I built a weekly pipeline on open data that tells Ecuador&rsquo;s OpenStreetMap community where to map next during the 2026 El Niño season: it ranks parroquias by recent disaster impact and by how much is still missing from OSM, then produces ready-to-use mapping areas and briefs in Spanish. The 14 December 2026 run flagged 34 candidate parroquias, 14 of them high priority.</p>
+<h2 id="the-problem">The problem</h2>
+<p>When floods and landslides hit, responders need building and road data, and in much of rural coastal Ecuador that data is incomplete in OpenStreetMap. Humanitarian mapping campaigns, like the ones HOT runs after floods, can close the gap in days, but only if volunteers map the right places.</p>
+<p>Choosing those places is usually ad hoc. Official event reports from Ecuador&rsquo;s risk agency (SNGR), press coverage and existing mapping projects live in separate systems, and nobody checks them together every week. The question I set out to answer: <strong>which parroquias have both recent El Niño impact and a large OSM data gap, and are not already covered by a mapping project?</strong></p>
+<h2 id="data">Data</h2>
+<p>Everything is open or public, and the full text of news articles is never stored or published.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Source</th>
+          <th>What it contributes</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>SNGR event reports</td>
+          <td>Located events with people, housing, infrastructure and road impacts</td>
+      </tr>
+      <tr>
+          <td>Press coverage</td>
+          <td>Local events missed by official reports (2,201 local events; 255 name a parroquia)</td>
+      </tr>
+      <tr>
+          <td>HDX administrative boundaries</td>
+          <td>Parroquia polygons, matched to Ecuador&rsquo;s official DPA codes</td>
+      </tr>
+      <tr>
+          <td>Overture Maps buildings</td>
+          <td>8.6 million buildings nationwide, about 20% of them from OSM, as the baseline of what exists</td>
+      </tr>
+      <tr>
+          <td>OpenStreetMap (Geofabrik extract)</td>
+          <td>Current buildings, roads, waterways, schools and health facilities</td>
+      </tr>
+      <tr>
+          <td>HOT Tasking Manager API</td>
+          <td>152 Ecuador projects, to avoid duplicating recent campaigns</td>
+      </tr>
+      <tr>
+          <td>IGM orthophoto services</td>
+          <td>Which areas have recent official imagery to map from</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="method">Method</h2>
+<p>The parroquia is the unit of analysis, and the pipeline runs in four steps every week.</p>
+<ol>
+<li><strong>Impact.</strong> Events are placed in parroquias by coordinates, or by name when a point falls more than 20 km from its stated cantón. SNGR and press figures are combined by taking the maximum, never the sum, and a missing value is not treated as zero. Each impact component (events, weeks affected, people, housing, infrastructure, road km) is converted to a percentile rank and combined into a 0–100 index. Two time windows are computed: a reactive window (last 21 days) and the whole season since 1 September 2026.</li>
+<li><strong>OSM gap.</strong> Within 1 km of reported events, the pipeline compares Overture buildings with OSM buildings and checks road coverage, giving a 0–100 gap score (buildings weighted 0.7, roads 0.3).</li>
+<li><strong>Prioritization.</strong> Priority = impact × gap / 100. Two lists come out: a <strong>reactive</strong> list (impact ≥ 60, gap ≥ 50) for areas hit now, and a <strong>preparedness</strong> list (season impact ≥ 75, gap ≥ 50, at least 4 weeks affected). Areas already at least 50% mapped in a recent Tasking Manager project are dropped, and areas with more than 15,000 missing buildings are flagged as too large for a community campaign.</li>
+<li><strong>Mapping areas and briefs.</strong> For each candidate, the pipeline draws a mapping area and writes a one-page brief in Spanish: impact summary, buildings left to map, existing projects, and which IGM orthophotos cover it.</li>
+</ol>
+<p><img loading="lazy" src="/projects/elninomap/el-nino-ficha-pedro-carbo.png" alt="Brief for Pedro Carbo, Guayas: proposed mapping area, buildings left to map per 1 km cell, and SNGR events"  />
+
+<em>A brief (ficha) for Pedro Carbo, Guayas: buildings left to map per 1 km cell inside the proposed and priority areas, with SNGR events from the last 21 days and earlier.</em></p>
+<p>A GitHub Actions workflow runs the whole chain weekly, commits the results, and opens an issue listing new candidates and those that dropped off. <strong>A person decides whether to launch a campaign;</strong> the pipeline never creates Tasking Manager projects on its own. Thresholds were calibrated with the results in front of me, and the code has automated tests.</p>
+<h2 id="results-the-14-december-2026-run">Results: the 14 December 2026 run</h2>
+<p>The run took 25 minutes and produced 34 candidate parroquias (20 on the reactive list and 28 on the preparedness list, with overlap), of which 14 are high-priority mapping areas, each with its own brief. Recent official imagery is available for 30 of the 34 areas.</p>
+<p>Compared with the 12 December run, five parroquias entered the list and six left it:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parroquia (cantón, province)</th>
+          <th>List</th>
+          <th>Buildings left to map</th>
+          <th>IGM orthophoto</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>El Salitre (Salitre, Guayas)</td>
+          <td>Preparedness</td>
+          <td>5,889</td>
+          <td>2026, 100% coverage</td>
+      </tr>
+      <tr>
+          <td>Atuntaqui (Antonio Ante, Imbabura)</td>
+          <td>Reactive</td>
+          <td>5,594</td>
+          <td>2020, 95%</td>
+      </tr>
+      <tr>
+          <td>Colimes (Colimes, Guayas)</td>
+          <td>Reactive and preparedness</td>
+          <td>3,441</td>
+          <td>2025, 100%</td>
+      </tr>
+      <tr>
+          <td>Puerto López (Puerto López, Manabí)</td>
+          <td>Reactive</td>
+          <td>3,323</td>
+          <td>None</td>
+      </tr>
+      <tr>
+          <td>Chanduy (Santa Elena, Santa Elena)</td>
+          <td>Preparedness</td>
+          <td>3,032</td>
+          <td>2019, 100%</td>
+      </tr>
+  </tbody>
+</table>
+<p>The run also checked 731 layers across 27 IGM imagery services and found 8 that touch candidate areas but fail to load on the IGM geoportal. Those are reported separately, which is useful feedback for the data provider.</p>
+<p><img loading="lazy" src="/projects/elninomap/el-nino-panel-pedro-carbo.png" alt="Detail panel for Pedro Carbo with scores, buildings to map, nearby Tasking Manager projects and an IGM orthophoto overlay"  />
+
+<em>Each area&rsquo;s panel gives organizers the numbers, nearby Tasking Manager projects, downloadable GeoJSON areas and an IGM orthophoto overlay.</em></p>
+<h2 id="use-and-next-steps">Use and next steps</h2>
+<p>The briefs are written for the OpenStreetMap Ecuador community, which decides whether and when to open a campaign. Each brief gives what a campaign organizer needs in one page: where, why now, how much work, and what imagery to use.</p>
+<p>Status: conversations with OSM Ecuador began in December 2026, and the first briefs have not yet been shared.</p>
+<p>Next steps:</p>
+<ul>
+<li>Share the weekly list with OSM Ecuador and HOT&rsquo;s Latin America and Caribbean hub during the El Niño season.</li>
+<li>Add a public map of the candidate areas.</li>
+<li>Measure the effect: buildings added in each area after a brief was shared.</li>
+<li>Adapt the method to other hazards and countries; the only Ecuador-specific inputs are SNGR reports and IGM imagery.</li>
+</ul>
+<h2 id="skills-and-tools">Skills and tools</h2>
+<ul>
+<li><strong>Disaster-risk judgment:</strong> choosing what counts as impact, how to combine official and press data, and when a place is too big for volunteers.</li>
+<li><strong>Geospatial data engineering:</strong> Python, GeoPandas, DuckDB and osmium on national-scale open data (Overture, OSM, HDX), plus the HOT Tasking Manager API and OGC imagery services.</li>
+<li><strong>Reproducible, automated work:</strong> a tested pipeline with versioned configuration, run weekly by GitHub Actions.</li>
+<li><strong>Community orientation:</strong> outputs in Spanish, designed for volunteer organizers, with a person deciding every campaign.</li>
+</ul>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://felipevaldez.com/tags/openstreetmap/">OpenStreetMap</a></li>
+      <li><a href="https://felipevaldez.com/tags/disaster-risk/">Disaster Risk</a></li>
+      <li><a href="https://felipevaldez.com/tags/open-data/">Open Data</a></li>
+      <li><a href="https://felipevaldez.com/tags/ecuador/">Ecuador</a></li>
+      <li><a href="https://felipevaldez.com/tags/el-ni%C3%B1o/">El Niño</a></li>
+      <li><a href="https://felipevaldez.com/tags/python/">Python</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+</html>
