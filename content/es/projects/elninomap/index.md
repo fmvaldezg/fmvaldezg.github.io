@@ -38,9 +38,9 @@ Todas las fuentes son abiertas o públicas, y el texto completo de las noticias 
 
 La unidad de análisis es la parroquia, y el proceso corre en cuatro etapas cada semana.
 
-1. **Impacto.** Los eventos se ubican en parroquias por sus coordenadas, o por nombre cuando el punto está a más de 20 km del cantón declarado. Las cifras del SNGR y de prensa se combinan tomando el máximo, nunca la suma, y un valor faltante no se trata como cero. Cada componente del impacto (eventos, semanas con afectación, personas, viviendas, infraestructura, km de vías) se convierte en un rango percentil y se combina en un índice de 0 a 100. Se calculan dos ventanas de tiempo: una reactiva (últimos 21 días) y la temporada completa desde el 1 de septiembre de 2026.
+1. **Impacto.** Los eventos se ubican en parroquias por sus coordenadas, o por nombre cuando el punto está a más de 20 km del cantón declarado. Las cifras del SNGR y de prensa se combinan tomando el máximo, nunca la suma, y un valor faltante no se trata como cero. Cada componente del impacto (eventos, semanas con afectación, personas, viviendas, infraestructura, km de vías) se convierte en un rango percentil y se combina en un índice de 0 a 100. Se calculan dos ventanas de tiempo: una reciente (últimos 21 días) y la temporada completa desde el 1 de septiembre de 2026.
 2. **Brecha de OSM.** En un radio de 1 km alrededor de los eventos reportados, el proceso compara las edificaciones de Overture con las de OSM y revisa la cobertura de vías, lo que da un puntaje de brecha de 0 a 100 (edificaciones con peso 0,7 y vías con 0,3).
-3. **Priorización.** Prioridad = impacto × brecha / 100. Salen dos listas: una lista **reactiva** (impacto ≥ 60, brecha ≥ 50) para zonas afectadas ahora, y una lista de **preparación** (impacto de temporada ≥ 75, brecha ≥ 50, al menos 4 semanas con afectación). Se descartan las zonas que ya tienen al menos un 50 % mapeado en un proyecto reciente del Tasking Manager, y las zonas con más de 15 000 edificaciones por mapear se marcan como demasiado grandes para una campaña comunitaria.
+3. **Priorización.** Prioridad = impacto × brecha / 100. Salen dos listas: una lista de **recientes** (impacto ≥ 60, brecha ≥ 50) para zonas afectadas ahora, y una lista de **recurrentes** (impacto de temporada ≥ 75, brecha ≥ 50, al menos 4 semanas con afectación). Se descartan las zonas que ya tienen al menos un 50 % mapeado en un proyecto reciente del Tasking Manager, y las zonas con más de 15 000 edificaciones por mapear se marcan como demasiado grandes para una campaña comunitaria.
 4. **Áreas de mapeo y fichas.** Para cada candidata, el proceso dibuja un área de mapeo y redacta una ficha de una página en español: resumen del impacto, edificaciones por mapear, proyectos existentes y qué ortofotos del IGM cubren la zona.
 
 ![Ficha de Pedro Carbo, Guayas: área de mapeo propuesta, edificaciones por mapear por celda de 1 km y eventos del SNGR](/projects/elninomap/el-nino-ficha-pedro-carbo.png)
@@ -50,17 +50,17 @@ Un flujo de GitHub Actions ejecuta toda la cadena cada semana, guarda los result
 
 ## Resultados: corte del 14 de diciembre de 2026
 
-La corrida tomó 25 minutos y produjo 34 parroquias candidatas (20 en la lista reactiva y 28 en la de preparación, con superposición), de las cuales 14 son áreas de mapeo prioritarias, cada una con su ficha. Hay imágenes oficiales recientes para 30 de las 34 áreas.
+La corrida tomó 25 minutos y produjo 34 parroquias candidatas (20 en la lista de recientes y 28 en la de recurrentes, con superposición), de las cuales 14 son áreas de mapeo prioritarias, cada una con su ficha. Hay imágenes oficiales recientes para 30 de las 34 áreas.
 
 Frente al corte del 12 de diciembre, cinco parroquias entraron a la lista y seis salieron:
 
 | Parroquia (cantón, provincia) | Lista | Edificaciones por mapear | Ortofoto del IGM |
 | --- | --- | --- | --- |
-| El Salitre (Salitre, Guayas) | Preparación | 5 889 | 2026, cobertura 100 % |
-| Atuntaqui (Antonio Ante, Imbabura) | Reactiva | 5 594 | 2020, 95 % |
-| Colimes (Colimes, Guayas) | Reactiva y preparación | 3 441 | 2025, 100 % |
-| Puerto López (Puerto López, Manabí) | Reactiva | 3 323 | No hay |
-| Chanduy (Santa Elena, Santa Elena) | Preparación | 3 032 | 2019, 100 % |
+| El Salitre (Salitre, Guayas) | Recurrentes | 5 889 | 2026, cobertura 100 % |
+| Atuntaqui (Antonio Ante, Imbabura) | Recientes | 5 594 | 2020, 95 % |
+| Colimes (Colimes, Guayas) | Recientes y recurrentes | 3 441 | 2025, 100 % |
+| Puerto López (Puerto López, Manabí) | Recientes | 3 323 | No hay |
+| Chanduy (Santa Elena, Santa Elena) | Recurrentes | 3 032 | 2019, 100 % |
 
 La corrida también revisó 731 capas en 27 servicios de imágenes del IGM y encontró 8 que tocan áreas candidatas pero no cargan en el geoportal del IGM. Esas capas se reportan por separado, lo que sirve como retroalimentación para el proveedor de los datos.
 

@@ -38,9 +38,9 @@ Everything is open or public, and the full text of news articles is never stored
 
 The parroquia is the unit of analysis, and the pipeline runs in four steps every week.
 
-1. **Impact.** Events are placed in parroquias by coordinates, or by name when a point falls more than 20 km from its stated cantón. SNGR and press figures are combined by taking the maximum, never the sum, and a missing value is not treated as zero. Each impact component (events, weeks affected, people, housing, infrastructure, road km) is converted to a percentile rank and combined into a 0–100 index. Two time windows are computed: a reactive window (last 21 days) and the whole season since 1 September 2026.
+1. **Impact.** Events are placed in parroquias by coordinates, or by name when a point falls more than 20 km from its stated cantón. SNGR and press figures are combined by taking the maximum, never the sum, and a missing value is not treated as zero. Each impact component (events, weeks affected, people, housing, infrastructure, road km) is converted to a percentile rank and combined into a 0–100 index. Two time windows are computed: a recent window (last 21 days) and the whole season since 1 September 2026.
 2. **OSM gap.** Within 1 km of reported events, the pipeline compares Overture buildings with OSM buildings and checks road coverage, giving a 0–100 gap score (buildings weighted 0.7, roads 0.3).
-3. **Prioritization.** Priority = impact × gap / 100. Two lists come out: a **reactive** list (impact ≥ 60, gap ≥ 50) for areas hit now, and a **preparedness** list (season impact ≥ 75, gap ≥ 50, at least 4 weeks affected). Areas already at least 50% mapped in a recent Tasking Manager project are dropped, and areas with more than 15,000 missing buildings are flagged as too large for a community campaign.
+3. **Prioritization.** Priority = impact × gap / 100. Two lists come out: a **recent** list (impact ≥ 60, gap ≥ 50) for areas hit now, and a **recurrent** list (season impact ≥ 75, gap ≥ 50, at least 4 weeks affected). Areas already at least 50% mapped in a recent Tasking Manager project are dropped, and areas with more than 15,000 missing buildings are flagged as too large for a community campaign.
 4. **Mapping areas and briefs.** For each candidate, the pipeline draws a mapping area and writes a one-page brief in Spanish: impact summary, buildings left to map, existing projects, and which IGM orthophotos cover it.
 
 ![Brief for Pedro Carbo, Guayas: proposed mapping area, buildings left to map per 1 km cell, and SNGR events](/projects/elninomap/el-nino-ficha-pedro-carbo.png)
@@ -50,17 +50,17 @@ A GitHub Actions workflow runs the whole chain weekly, commits the results, and 
 
 ## Results: the 14 December 2026 run
 
-The run took 25 minutes and produced 34 candidate parroquias (20 on the reactive list and 28 on the preparedness list, with overlap), of which 14 are high-priority mapping areas, each with its own brief. Recent official imagery is available for 30 of the 34 areas.
+The run took 25 minutes and produced 34 candidate parroquias (20 on the recent list and 28 on the recurrent list, with overlap), of which 14 are high-priority mapping areas, each with its own brief. Recent official imagery is available for 30 of the 34 areas.
 
 Compared with the 12 December run, five parroquias entered the list and six left it:
 
 | Parroquia (cantón, province) | List | Buildings left to map | IGM orthophoto |
 | --- | --- | --- | --- |
-| El Salitre (Salitre, Guayas) | Preparedness | 5,889 | 2026, 100% coverage |
-| Atuntaqui (Antonio Ante, Imbabura) | Reactive | 5,594 | 2020, 95% |
-| Colimes (Colimes, Guayas) | Reactive and preparedness | 3,441 | 2025, 100% |
-| Puerto López (Puerto López, Manabí) | Reactive | 3,323 | None |
-| Chanduy (Santa Elena, Santa Elena) | Preparedness | 3,032 | 2019, 100% |
+| El Salitre (Salitre, Guayas) | Recurrent | 5,889 | 2026, 100% coverage |
+| Atuntaqui (Antonio Ante, Imbabura) | Recent | 5,594 | 2020, 95% |
+| Colimes (Colimes, Guayas) | Recent and recurrent | 3,441 | 2025, 100% |
+| Puerto López (Puerto López, Manabí) | Recent | 3,323 | None |
+| Chanduy (Santa Elena, Santa Elena) | Recurrent | 3,032 | 2019, 100% |
 
 The run also checked 731 layers across 27 IGM imagery services and found 8 that touch candidate areas but fail to load on the IGM geoportal. Those are reported separately, which is useful feedback for the data provider.
 
